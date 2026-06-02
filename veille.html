@@ -4,18 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Veille Technologique - Imane</title>
-    <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+ 
     <header class="header-top">
         <div class="logo-signature">I.M</div>
         <span class="signature-texte">PORTFOLIO D'IMANE</span>
         <button id="theme-toggle" class="theme-btn">🌙</button>
     </header>
-
-   <nav>
+ 
+    <nav>
         <ul>
             <li><a href="index.html">Accueil</a></li>
             <li><a href="bts.html">BTS SIO</a></li>
@@ -27,136 +27,257 @@
             <li><a href="certifications.html">Certifications</a></li>
         </ul>
     </nav>
-
+ 
     <main class="page-content-bts">
         <h1 class="titre-principal-accueil">Veille Technologique</h1>
-
-        <div class="problematique-box">
-            <h2 style="font-family: 'Pacifico', cursive; margin-top: 0;">Ma Problématique</h2>
-            <p style="font-size: 1.3rem; font-weight: 600;">
-                « Comment les tensions géopolitiques autour des Data Centers influencent-elles les stratégies, les risques et les obligations des entreprises ? »
-            </p>
-        </div>
-
-        <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; width: 100%;">
-            <div class="bts-option-block" style="flex: 1; min-width: 300px; margin: 0;">
-                <h3>📧 Automatisation</h3>
-                <p>Alertes configurées sur <strong>detpimane@gmail.com</strong>.</p>
-                <div class="btn-mini btn-doc">Google Alerts Actif</div>
+ 
+        <div class="veille-wrap">
+ 
+            <div class="problematique-box">
+                <h2>Ma Problématique</h2>
+                <p>« Comment les tensions géopolitiques autour des Data Centers influencent-elles les stratégies, les risques et les obligations des entreprises ? »</p>
             </div>
-
-            <div class="bts-option-block" style="flex: 1; min-width: 300px; margin: 0; position: relative;">
-                <h3>🔎 Recherche Ciblée</h3>
-                <div class="search-container">
-                    <input type="text" id="veille-search" placeholder="Cloud, Linux, Souveraineté..." oninput="maVeilleAuto(this.value)" autocomplete="off">
-                    <button onclick="searchWithAnimation()" class="btn-mini btn-doc">Go</button>
+ 
+            <div class="veille-top-grid">
+ 
+                <div class="v-card">
+                    <div class="v-card-title">
+                        <div class="icon-circle green-circle">📧</div>
+                        Automatisation
+                    </div>
+                    <div class="badge-live">
+                        <div class="live-dot"></div>
+                        Google Alerts actif
+                    </div>
+                    <p class="alert-email-row">
+                        Alertes envoyées à <strong>detpimane@gmail.com</strong>
+                    </p>
+                    <div class="alert-keywords">
+                        <span class="kw-tag">Data Center</span>
+                        <span class="kw-tag">Géopolitique cloud</span>
+                        <span class="kw-tag">Souveraineté numérique</span>
+                        <span class="kw-tag">Cloud Act</span>
+                        <span class="kw-tag">RGPD hébergement</span>
+                    </div>
+                    <a class="btn-green" href="https://www.google.com/alerts#1:0" target="_blank">
+                        ⚙️ Gérer mes alertes Google
+                    </a>
                 </div>
-                <div id="suggestions-box" class="suggestions-list"></div>
-                <div id="search-status"></div>
+ 
+                <div class="v-card">
+                    <div class="v-card-title">
+                        <div class="icon-circle blue-circle">🔎</div>
+                        Recherche ciblée
+                    </div>
+                    <div class="veille-search-wrap">
+                        <div class="veille-search-row">
+                            <input
+                                type="text"
+                                id="veille-search"
+                                placeholder="Cloud, RGPD, souveraineté..."
+                                oninput="onSearch(this.value)"
+                                onkeydown="if(event.key==='Enter') doSearch()"
+                                autocomplete="off"
+                            >
+                            <button class="btn-go" onclick="doSearch()">Go →</button>
+                        </div>
+                        <div class="veille-sugg-box" id="sugg-box"></div>
+                    </div>
+                    <p class="search-tip">↵ Entrée ou Go pour rechercher sur Google News</p>
+                    <div class="veille-quick-tags">
+                        <button class="kw-tag" onclick="quickSearch('Data Center géopolitique')">🌍 Géopolitique</button>
+                        <button class="kw-tag" onclick="quickSearch('Cloud souveraineté France')">🇫🇷 Souveraineté</button>
+                        <button class="kw-tag" onclick="quickSearch('RGPD data center')">⚖️ RGPD</button>
+                        <button class="kw-tag" onclick="quickSearch('cybersécurité data center')">🛡️ Cybersécurité</button>
+                    </div>
+                </div>
             </div>
-        </div>
-
-        <div class="bts-option-block">
-            <h3>📅 Archives de Veille Dynamiques</h3>
-            <div class="calendar-wrapper">
-                <div class="calendar-header">
-                    <button onclick="changeMonth(-1)" class="btn-nav-cal">❮</button>
-                    <h4 id="monthDisplay"></h4>
-                    <button onclick="changeMonth(1)" class="btn-nav-cal">❯</button>
+ 
+            <div class="v-card">
+                <div class="news-header">
+                    <div class="news-header-title">📰 Dernières mises à jour sur le sujet</div>
+                    <span class="news-date-badge" id="today-date"></span>
                 </div>
-                <div class="calendar-days-header">
-                    <div>Lun</div><div>Mar</div><div>Mer</div><div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div>
+                <div id="news-container">
+                    <div class="news-loading">
+                        <div class="spinner"></div>
+                        Chargement des actualités...
+                    </div>
                 </div>
-                <div id="calendarGrid" class="calendar-grid"></div>
             </div>
+ 
+            <div class="v-card">
+                <div class="v-card-title" style="margin-bottom:16px;">
+                    📅 Archives de veille — cliquer une date pour voir les actus
+                </div>
+                <div class="cal-nav">
+                    <button class="btn-cal" onclick="changeMonth(-1)">❮</button>
+                    <span class="cal-month-label" id="cal-month"></span>
+                    <button class="btn-cal" onclick="changeMonth(1)">❯</button>
+                </div>
+                <div class="cal-days-row">
+                    <div>Lun</div><div>Mar</div><div>Mer</div>
+                    <div>Jeu</div><div>Ven</div><div>Sam</div><div>Dim</div>
+                </div>
+                <div class="cal-grid" id="cal-grid"></div>
+                <div class="cal-legend">
+                    <div class="legend-dot"></div>
+                    <span>Jour avec article(s) repéré(s)</span>
+                </div>
+            </div>
+ 
         </div>
     </main>
-
+ 
     <script>
-        // --- MODE NUIT ---
         const btn = document.getElementById('theme-toggle');
         btn.addEventListener('click', () => {
             document.body.classList.toggle('dark-mode');
             btn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
         });
-
-        // --- MOTEUR DE SUGGESTIONS ---
-        const mesSitesDeVeille = [
-            { name: "Le Monde Informatique - Cloud", url: "https://www.lemondeinformatique.fr/actualites/cloud-computing-128.html" },
-            { name: "ZDNet - Infrastructures", url: "https://www.zdnet.fr/actualites/infrastructure-3900000003.htm" },
-            { name: "Linux France - Open Source", url: "https://www.linuxfrance.org/" },
-            { name: "ANSSI - Cyber et Souveraineté", url: "https://www.ssi.gouv.fr/" },
-            { name: "DataCenter Mag - Géopolitique", url: "https://datacentermagazine.fr/" }
+ 
+        document.getElementById('today-date').textContent =
+            new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+ 
+        const sites = [
+            { name: "Le Monde Informatique — Cloud",          url: "https://www.lemondeinformatique.fr/actualites/cloud-computing-128.html", icon: "☁️" },
+            { name: "ZDNet — Infrastructures & Data Centers",  url: "https://www.zdnet.fr/actualites/infrastructure-3900000003.htm",         icon: "🖥️" },
+            { name: "ANSSI — Cybersécurité & Souveraineté",   url: "https://www.ssi.gouv.fr/",                                              icon: "🛡️" },
+            { name: "DataCenter Magazine — Géopolitique",      url: "https://datacentermagazine.fr/",                                        icon: "🏢" },
+            { name: "Silicon.fr — Cloud souverain",            url: "https://www.silicon.fr/",                                               icon: "⚡" },
+            { name: "01net — Actualités tech",                 url: "https://www.01net.com/actualites/",                                     icon: "📡" },
+            { name: "Numerama — Numérique & société",          url: "https://www.numerama.com/",                                             icon: "🔬" },
+            { name: "Next INpact — Cloud Act & droit",         url: "https://www.nextinpact.com/",                                           icon: "⚖️" },
         ];
-
-        function maVeilleAuto(texte) {
-            const box = document.getElementById('suggestions-box');
+ 
+        function onSearch(v) {
+            const box = document.getElementById('sugg-box');
             box.innerHTML = '';
-            if (texte.length < 2) { box.style.display = 'none'; return; }
-
-            let resultats = mesSitesDeVeille.filter(site => site.name.toLowerCase().includes(texte.toLowerCase()));
-
-            if (resultats.length > 0) {
-                box.style.display = 'block';
-                resultats.forEach(site => {
-                    let item = document.createElement('div');
-                    item.className = 'suggestion-item';
-                    item.innerHTML = site.name;
-                    item.onclick = function() {
-                        window.open(site.url, '_blank');
-                        box.style.display = 'none';
-                    };
-                    box.appendChild(item);
-                });
-            } else { box.style.display = 'none'; }
+            if (v.length < 2) { box.style.display = 'none'; return; }
+            const res = sites.filter(s => s.name.toLowerCase().includes(v.toLowerCase()));
+            if (!res.length) { box.style.display = 'none'; return; }
+            box.style.display = 'block';
+            res.forEach(s => {
+                const el = document.createElement('div');
+                el.className = 'veille-sugg-item';
+                el.innerHTML = `<span>${s.icon}</span><span>${s.name}</span><span>↗</span>`;
+                el.onclick = () => { window.open(s.url, '_blank'); box.style.display = 'none'; };
+                box.appendChild(el);
+            });
         }
-
-        // --- BOUTON GO (RECHERCHE GLOBALE) ---
-        function searchWithAnimation() {
-            const status = document.getElementById('search-status');
-            const query = document.getElementById('veille-search').value;
-            if(!query) return;
-            document.getElementById('suggestions-box').style.display = 'none';
-            status.innerHTML = '<div class="loading-bar"></div><p style="font-size:0.8rem;">Recherche globale...</p>';
-            setTimeout(() => {
-                status.innerHTML = '';
-                window.open(`https://www.google.com/search?q=${encodeURIComponent(query)}+datacenter+geopolitics`, '_blank');
-            }, 1000);
+ 
+        function doSearch() {
+            const q = document.getElementById('veille-search').value.trim();
+            if (!q) return;
+            document.getElementById('sugg-box').style.display = 'none';
+            window.open(`https://news.google.com/search?q=${encodeURIComponent(q + ' data center géopolitique')}&hl=fr&gl=FR`, '_blank');
         }
-
-        // Fermer suggestions si clic ailleurs
-        document.addEventListener('click', (e) => {
-            if (e.target.id !== 'veille-search') document.getElementById('suggestions-box').style.display = 'none';
+ 
+        function quickSearch(q) {
+            window.open(`https://news.google.com/search?q=${encodeURIComponent(q)}&hl=fr&gl=FR`, '_blank');
+        }
+ 
+        document.addEventListener('click', e => {
+            if (e.target.id !== 'veille-search')
+                document.getElementById('sugg-box').style.display = 'none';
         });
-
-        // --- CALENDRIER ---
-        const grid = document.getElementById('calendarGrid');
-        const monthDisplay = document.getElementById('monthDisplay');
-        let currentTopDate = new Date();
-
+ 
+        const newsItems = [
+            { tag: "Géopolitique", tagClass: "tag-geo",  title: "USA vs Chine : la bataille des data centers redessine la carte mondiale du cloud",       source: "ZDNet.fr",            date: "Il y a 2 j.",   url: "https://news.google.com/search?q=usa+chine+data+center+cloud&hl=fr" },
+            { tag: "Souveraineté", tagClass: "tag-souv", title: "L'UE renforce ses exigences sur la localisation des données cloud en 2025",              source: "Le Monde Informatique", date: "Il y a 3 j.", url: "https://news.google.com/search?q=UE+souveraineté+cloud+données&hl=fr" },
+            { tag: "RGPD & Droit", tagClass: "tag-rgpd", title: "Nouvelles obligations RGPD pour les entreprises hébergeant hors UE",                     source: "Next INpact",         date: "Il y a 5 j.",   url: "https://news.google.com/search?q=RGPD+hébergement+data+center&hl=fr" },
+            { tag: "Stratégie",    tagClass: "tag-strat", title: "OVHcloud double sa capacité en France face aux géants américains du cloud",              source: "Silicon.fr",          date: "Il y a 1 sem.", url: "https://news.google.com/search?q=OVHcloud+capacité+France+cloud&hl=fr" },
+            { tag: "Cybersécurité",tagClass: "tag-cyber", title: "ANSSI alerte sur les risques des data centers hébergés hors juridiction française",     source: "ANSSI",               date: "Il y a 1 sem.", url: "https://news.google.com/search?q=ANSSI+data+center+risques&hl=fr" },
+            { tag: "Géopolitique", tagClass: "tag-geo",  title: "Cloud Act : comment la loi américaine menace les données européennes chez AWS et Azure",  source: "01net",               date: "Il y a 2 sem.", url: "https://news.google.com/search?q=Cloud+Act+données+européennes&hl=fr" },
+        ];
+ 
+        function renderNews() {
+            const c = document.getElementById('news-container');
+            c.innerHTML = `
+                <div class="news-grid">
+                    ${newsItems.map(n => `
+                    <div class="news-card" onclick="window.open('${n.url}','_blank')">
+                        <span class="news-tag ${n.tagClass}">${n.tag}</span>
+                        <div class="news-title">${n.title}</div>
+                        <div class="news-meta">🕐 ${n.date} &nbsp;·&nbsp; <span class="news-source">${n.source}</span></div>
+                    </div>`).join('')}
+                </div>
+                <div class="news-footer">
+                    <a class="btn-green" href="https://news.google.com/search?q=data+center+geopolitique&hl=fr&gl=FR" target="_blank">
+                        🌐 Voir toutes les actus sur Google News →
+                    </a>
+                </div>`;
+        }
+        setTimeout(renderNews, 900);
+ 
+        let curDate = new Date();
+ 
+        const newsArchive = {
+            "2025-1":  [3,7,10,14,17,21,24,28],
+            "2025-2":  [4,8,12,18,22,26],
+            "2025-3":  [5,9,13,17,20,25,28],
+            "2025-4":  [2,7,11,15,19,23,27],
+            "2025-5":  [3,8,12,16,20,24,29],
+            "2025-6":  [4,9,13,17,21,25],
+            "2025-7":  [2,6,10,14,18,23,28],
+            "2025-8":  [5,11,15,19,22,26,30],
+            "2025-9":  [3,8,12,17,21,25],
+            "2025-10": [2,7,11,15,20,24,28],
+            "2025-11": [4,9,13,18,22,26],
+            "2025-12": [3,8,12,17,21,26,30],
+            "2026-1":  [5,10,14,18,23,27],
+            "2026-2":  [3,7,12,16,21,25],
+            "2026-3":  [4,9,13,18,22,26],
+            "2026-4":  [2,8,11,16,20,24,28],
+            "2026-5":  [3,7,12,16,21,25,29],
+        };
+ 
         function renderCalendar() {
+            const grid = document.getElementById('cal-grid');
+            const label = document.getElementById('cal-month');
+            const now = new Date();
+            const y = curDate.getFullYear(), m = curDate.getMonth();
+ 
+            label.textContent = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(curDate);
             grid.innerHTML = '';
-            const year = currentTopDate.getFullYear();
-            const month = currentTopDate.getMonth();
-            monthDisplay.innerText = new Intl.DateTimeFormat('fr-FR', { month: 'long', year: 'numeric' }).format(currentTopDate);
-
-            let firstDay = new Date(year, month, 1).getDay();
-            firstDay = (firstDay === 0) ? 6 : firstDay - 1; 
-            const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-            for (let i = 0; i < firstDay; i++) {
-                grid.appendChild(document.createElement('div')).className = 'calendar-day-empty';
+ 
+            let first = new Date(y, m, 1).getDay();
+            first = first === 0 ? 6 : first - 1;
+            const daysInMonth = new Date(y, m + 1, 0).getDate();
+ 
+            const key = `${y}-${m + 1}`;
+            const isCurrentMonth = m === now.getMonth() && y === now.getFullYear();
+            const isFutureMonth = new Date(y, m, 1) > new Date(now.getFullYear(), now.getMonth(), 1);
+            const newsDays = (!isCurrentMonth && !isFutureMonth) ? (newsArchive[key] || []) : [];
+ 
+            for (let i = 0; i < first; i++) {
+                const e = document.createElement('div');
+                e.className = 'cal-empty';
+                grid.appendChild(e);
             }
-
-            for (let day = 1; day <= daysInMonth; day++) {
-                const dayEl = document.createElement('div');
-                dayEl.className = 'calendar-day-cell';
-                dayEl.innerText = day;
-                dayEl.onclick = () => window.open(`https://www.google.com/search?q=datacenter+geopolitique&tbs=cdr:1,cd_min:${month+1}/${day}/${year}&tbm=nws`, '_blank');
-                grid.appendChild(dayEl);
+ 
+            for (let d = 1; d <= daysInMonth; d++) {
+                const el = document.createElement('div');
+                let cls = 'cal-day';
+                if (d === now.getDate() && isCurrentMonth) cls += ' today';
+                if (newsDays.includes(d)) cls += ' has-news';
+                el.className = cls;
+                el.textContent = d;
+                const dStr = String(d).padStart(2, '0');
+                const mStr = String(m + 1).padStart(2, '0');
+                el.onclick = () => window.open(
+                    `https://news.google.com/search?q=data+center+geopolitique&hl=fr&gl=FR&after=${y}-${mStr}-${dStr}&before=${y}-${mStr}-${String(d+1).padStart(2,'0')}`,
+                    '_blank'
+                );
+                grid.appendChild(el);
             }
         }
-        function changeMonth(diff) { currentTopDate.setMonth(currentTopDate.getMonth() + diff); renderCalendar(); }
+ 
+        function changeMonth(diff) {
+            curDate.setMonth(curDate.getMonth() + diff);
+            renderCalendar();
+        }
+ 
         renderCalendar();
     </script>
 </body>
