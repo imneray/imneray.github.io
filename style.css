@@ -1076,3 +1076,522 @@ body.dark-mode .bts-option-block { background: rgba(45,45,45,0.8); color: #eee; 
         grid-template-columns: 1fr;
     }
 }
+
+/* ============================================================
+   PAGE VEILLE — à coller à la fin de style.css
+   ============================================================ */
+ 
+.veille-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+ 
+/* --- Problématique --- */
+.problematique-box {
+    background: var(--beige-clair);
+    border-left: 4px solid var(--accent);
+    padding: 1.4rem 1.8rem;
+    border-radius: 0 16px 16px 0;
+}
+ 
+.problematique-box h2 {
+    font-family: 'Pacifico', cursive;
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+ 
+.problematique-box p {
+    font-size: 1rem;
+    font-weight: 600;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--marron-texte);
+}
+ 
+/* --- Grille 2 colonnes haut --- */
+.veille-top-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+ 
+@media (max-width: 650px) {
+    .veille-top-grid { grid-template-columns: 1fr; }
+}
+ 
+/* --- Carte générique veille --- */
+.v-card {
+    background: var(--blanc);
+    border: 1px solid var(--rose-fonce);
+    border-radius: 16px;
+    padding: 1.2rem 1.4rem;
+    transition: box-shadow 0.2s;
+}
+ 
+.v-card:hover {
+    box-shadow: 0 4px 16px rgba(233,30,140,0.1);
+}
+ 
+body.dark-mode .v-card {
+    background: #2d2d2d;
+    border-color: #634649;
+}
+ 
+.v-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--marron-texte);
+    margin-bottom: 14px;
+}
+ 
+.icon-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+ 
+.green-circle { background: var(--rose-clair); }
+.blue-circle  { background: var(--rose-clair); }
+ 
+/* --- Badge Live --- */
+.badge-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--rose-clair);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+ 
+.live-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: veille-blink 1.8s infinite;
+}
+ 
+@keyframes veille-blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.2; }
+}
+ 
+/* --- Infos alertes --- */
+.alert-email-row {
+    font-size: 0.82rem;
+    color: #888;
+    margin-bottom: 10px;
+}
+ 
+.alert-email-row strong {
+    color: var(--marron-texte);
+}
+ 
+body.dark-mode .alert-email-row strong { color: #f5f5dc; }
+ 
+.alert-keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+ 
+.kw-tag {
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--rose-clair);
+    color: var(--marron-texte);
+    padding: 3px 9px;
+    border-radius: 12px;
+    border: 1px solid var(--rose-fonce);
+    cursor: pointer;
+    font-family: 'Quicksand', sans-serif;
+    transition: background 0.15s;
+}
+ 
+.kw-tag:hover {
+    background: var(--rose-fonce);
+    color: #fff;
+}
+ 
+.btn-green {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: transparent;
+    border: 1.5px solid var(--accent);
+    border-radius: 10px;
+    padding: 6px 14px;
+    cursor: pointer;
+    text-decoration: none;
+    font-family: 'Quicksand', sans-serif;
+    transition: background 0.15s;
+}
+ 
+.btn-green:hover {
+    background: var(--rose-clair);
+}
+ 
+/* --- Recherche --- */
+.veille-search-wrap {
+    position: relative;
+    margin-bottom: 8px;
+}
+ 
+.veille-search-row {
+    display: flex;
+    gap: 8px;
+}
+ 
+.veille-search-row input {
+    flex: 1;
+    padding: 8px 13px;
+    border: 1.5px solid var(--rose-fonce);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-family: 'Quicksand', sans-serif;
+    background: var(--fond-creme);
+    color: var(--marron-texte);
+    outline: none;
+    transition: border-color 0.15s;
+}
+ 
+.veille-search-row input:focus {
+    border-color: var(--accent);
+}
+ 
+.btn-go {
+    padding: 8px 14px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: 'Quicksand', sans-serif;
+    cursor: pointer;
+    transition: background 0.15s;
+    flex-shrink: 0;
+}
+ 
+.btn-go:hover {
+    background: #c2185b;
+}
+ 
+.veille-sugg-box {
+    display: none;
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    background: var(--blanc);
+    border: 1px solid var(--rose-fonce);
+    border-radius: 12px;
+    z-index: 200;
+    overflow: hidden;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+}
+ 
+body.dark-mode .veille-sugg-box {
+    background: #2d2d2d;
+    border-color: #634649;
+}
+ 
+.veille-sugg-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 13px;
+    font-size: 0.82rem;
+    color: var(--marron-texte);
+    cursor: pointer;
+    border-bottom: 1px solid var(--rose-clair);
+    transition: background 0.1s;
+}
+ 
+.veille-sugg-item:last-child { border-bottom: none; }
+ 
+.veille-sugg-item:hover {
+    background: var(--rose-clair);
+}
+ 
+body.dark-mode .veille-sugg-item {
+    color: #f5f5dc;
+    border-bottom-color: #4a3537;
+}
+ 
+body.dark-mode .veille-sugg-item:hover {
+    background: #4a3537;
+}
+ 
+.search-tip {
+    font-size: 0.72rem;
+    color: #aaa;
+    margin-bottom: 8px;
+}
+ 
+.veille-quick-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+ 
+/* --- News --- */
+.news-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+ 
+.news-header-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--marron-texte);
+}
+ 
+body.dark-mode .news-header-title { color: #f5f5dc; }
+ 
+.news-date-badge {
+    font-size: 0.72rem;
+    color: #888;
+    background: var(--beige-clair);
+    padding: 3px 10px;
+    border-radius: 10px;
+}
+ 
+.news-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+ 
+@media (max-width: 600px) {
+    .news-grid { grid-template-columns: 1fr; }
+}
+ 
+.news-card {
+    background: var(--fond-creme);
+    border: 1px solid var(--rose-clair);
+    border-radius: 12px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+ 
+body.dark-mode .news-card {
+    background: #222;
+    border-color: #4a3537;
+}
+ 
+.news-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+ 
+.news-tag {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 8px;
+    border-radius: 8px;
+    width: fit-content;
+}
+ 
+.tag-geo   { background: #e8eaf6; color: #3949ab; }
+.tag-souv  { background: var(--rose-clair); color: var(--accent); }
+.tag-rgpd  { background: #fff3e0; color: #e65100; }
+.tag-strat { background: #f3e5f5; color: #6a1b9a; }
+.tag-cyber { background: var(--rose-clair); color: #c2185b; }
+ 
+.news-title {
+    font-size: 0.83rem;
+    font-weight: 700;
+    color: var(--marron-texte);
+    line-height: 1.45;
+}
+ 
+body.dark-mode .news-title { color: #f0dde0; }
+ 
+.news-meta {
+    font-size: 0.72rem;
+    color: #aaa;
+}
+ 
+.news-source {
+    color: #888;
+    font-weight: 600;
+}
+ 
+.news-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+ 
+.news-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 2rem;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+ 
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid var(--rose-clair);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: veille-spin 0.7s linear infinite;
+}
+ 
+@keyframes veille-spin { to { transform: rotate(360deg); } }
+ 
+/* --- Calendrier --- */
+.cal-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+ 
+.cal-month-label {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--marron-texte);
+    text-transform: capitalize;
+}
+ 
+body.dark-mode .cal-month-label { color: #f5f5dc; }
+ 
+.btn-cal {
+    width: 30px;
+    height: 30px;
+    border: 1.5px solid var(--rose-fonce);
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    font-size: 0.85rem;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+ 
+.btn-cal:hover {
+    background: var(--rose-clair);
+}
+ 
+.cal-days-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 5px;
+}
+ 
+.cal-days-row div {
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: var(--rose-fonce);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 0;
+}
+ 
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 3px;
+}
+ 
+.cal-empty { padding: 7px; }
+ 
+.cal-day {
+    text-align: center;
+    font-size: 0.8rem;
+    padding: 6px 3px;
+    border-radius: 7px;
+    cursor: pointer;
+    color: var(--marron-texte);
+    font-weight: 500;
+    position: relative;
+    transition: background 0.12s;
+}
+ 
+body.dark-mode .cal-day { color: #ddd; }
+ 
+.cal-day:hover {
+    background: var(--rose-clair);
+    color: var(--accent);
+}
+ 
+.cal-day.today {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+}
+ 
+.cal-day.today:hover {
+    background: #c2185b;
+}
+ 
+.cal-day.has-news::after {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 4px;
+    background: var(--accent);
+    border-radius: 50%;
+    margin: 1px auto 0;
+}
+ 
+.cal-day.today.has-news::after {
+    background: rgba(255,255,255,0.8);
+}
+ 
+.cal-legend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    font-size: 0.72rem;
+    color: #aaa;
+}
+ 
+.legend-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
