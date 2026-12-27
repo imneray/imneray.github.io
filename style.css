@@ -7,15 +7,19 @@
     --marron-texte: #5e4433;
     --blanc: #ffffff;
     --accent: #e91e8c;
+    --on-accent: #ffffff;
 }
 
-/* --- MODE NUIT --- */
-body.dark-mode {
-    --fond-creme: #1a1a1a;
-    --beige-clair: #2d2d2d;
-    --marron-texte: #f5f5dc;
-    --rose-clair: #4a3537;
-    --rose-fonce: #634649;
+/* --- MODE NUIT : VIEUX ROSE --- */
+.dark-mode {
+    --fond-creme: #7a4d5a;
+    --beige-clair: #8c5d6a;
+    --rose-clair: #a06f7c;
+    --rose-fonce: #b8838f;
+    --marron-texte: #fff3f5;
+    --blanc: #8c5d6a;
+    --accent: #ffd0dc;
+    --on-accent: #5e3441;
 }
 
 body {
@@ -1078,9 +1082,9 @@ body.dark-mode .bts-option-block { background: rgba(45,45,45,0.8); color: #eee; 
 }
 
 /* ============================================================
-   PAGE VEILLE — à coller à la fin de style.css
+   PAGE VEILLE
    ============================================================ */
- 
+
 .veille-wrap {
     display: flex;
     flex-direction: column;
@@ -1090,7 +1094,7 @@ body.dark-mode .bts-option-block { background: rgba(45,45,45,0.8); color: #eee; 
     margin: 0 auto;
     padding-bottom: 40px;
 }
- 
+
 /* --- Problématique --- */
 .problematique-box {
     background: var(--beige-clair);
@@ -1098,14 +1102,14 @@ body.dark-mode .bts-option-block { background: rgba(45,45,45,0.8); color: #eee; 
     padding: 1.4rem 1.8rem;
     border-radius: 0 16px 16px 0;
 }
- 
+
 .problematique-box h2 {
     font-family: 'Pacifico', cursive;
     color: var(--accent);
     margin-bottom: 10px;
     font-size: 1.3rem;
 }
- 
+
 .problematique-box p {
     font-size: 1rem;
     font-weight: 600;
@@ -1113,18 +1117,18 @@ body.dark-mode .bts-option-block { background: rgba(45,45,45,0.8); color: #eee; 
     line-height: 1.6;
     color: var(--marron-texte);
 }
- 
+
 /* --- Grille 2 colonnes haut --- */
 .veille-top-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
- 
+
 @media (max-width: 650px) {
     .veille-top-grid { grid-template-columns: 1fr; }
 }
- 
+
 /* --- Carte générique veille --- */
 .v-card {
     background: var(--blanc);
@@ -1133,16 +1137,16 @@ body.dark-mode .bts-option-block { background: rgba(45,45,45,0.8); color: #eee; 
     padding: 1.2rem 1.4rem;
     transition: box-shadow 0.2s;
 }
- 
+
 .v-card:hover {
     box-shadow: 0 4px 16px rgba(233,30,140,0.1);
 }
- 
+
 body.dark-mode .v-card {
     background: #2d2d2d;
     border-color: #634649;
 }
- 
+
 .v-card-title {
     display: flex;
     align-items: center;
@@ -1152,7 +1156,7 @@ body.dark-mode .v-card {
     color: var(--marron-texte);
     margin-bottom: 14px;
 }
- 
+
 .icon-circle {
     width: 30px;
     height: 30px;
@@ -1163,10 +1167,10 @@ body.dark-mode .v-card {
     font-size: 0.85rem;
     flex-shrink: 0;
 }
- 
+
 .green-circle { background: var(--rose-clair); }
 .blue-circle  { background: var(--rose-clair); }
- 
+
 /* --- Badge Live --- */
 .badge-live {
     display: inline-flex;
@@ -1180,7 +1184,7 @@ body.dark-mode .v-card {
     border-radius: 20px;
     margin-bottom: 10px;
 }
- 
+
 .live-dot {
     width: 7px;
     height: 7px;
@@ -1188,32 +1192,32 @@ body.dark-mode .v-card {
     border-radius: 50%;
     animation: veille-blink 1.8s infinite;
 }
- 
+
 @keyframes veille-blink {
     0%, 100% { opacity: 1; }
     50%       { opacity: 0.2; }
 }
- 
+
 /* --- Infos alertes --- */
 .alert-email-row {
     font-size: 0.82rem;
     color: #888;
     margin-bottom: 10px;
 }
- 
+
 .alert-email-row strong {
     color: var(--marron-texte);
 }
- 
+
 body.dark-mode .alert-email-row strong { color: #f5f5dc; }
- 
+
 .alert-keywords {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
     margin-bottom: 14px;
 }
- 
+
 .kw-tag {
     font-size: 0.72rem;
     font-weight: 600;
@@ -1226,12 +1230,12 @@ body.dark-mode .alert-email-row strong { color: #f5f5dc; }
     font-family: 'Quicksand', sans-serif;
     transition: background 0.15s;
 }
- 
+
 .kw-tag:hover {
     background: var(--rose-fonce);
     color: #fff;
 }
- 
+
 .btn-green {
     display: inline-flex;
     align-items: center;
@@ -1248,22 +1252,22 @@ body.dark-mode .alert-email-row strong { color: #f5f5dc; }
     font-family: 'Quicksand', sans-serif;
     transition: background 0.15s;
 }
- 
+
 .btn-green:hover {
     background: var(--rose-clair);
 }
- 
+
 /* --- Recherche --- */
 .veille-search-wrap {
     position: relative;
     margin-bottom: 8px;
 }
- 
+
 .veille-search-row {
     display: flex;
     gap: 8px;
 }
- 
+
 .veille-search-row input {
     flex: 1;
     padding: 8px 13px;
@@ -1276,11 +1280,11 @@ body.dark-mode .alert-email-row strong { color: #f5f5dc; }
     outline: none;
     transition: border-color 0.15s;
 }
- 
+
 .veille-search-row input:focus {
     border-color: var(--accent);
 }
- 
+
 .btn-go {
     padding: 8px 14px;
     background: var(--accent);
@@ -1294,11 +1298,11 @@ body.dark-mode .alert-email-row strong { color: #f5f5dc; }
     transition: background 0.15s;
     flex-shrink: 0;
 }
- 
+
 .btn-go:hover {
     background: #c2185b;
 }
- 
+
 .veille-sugg-box {
     display: none;
     position: absolute;
@@ -1312,12 +1316,12 @@ body.dark-mode .alert-email-row strong { color: #f5f5dc; }
     overflow: hidden;
     box-shadow: 0 6px 18px rgba(0,0,0,0.1);
 }
- 
+
 body.dark-mode .veille-sugg-box {
     background: #2d2d2d;
     border-color: #634649;
 }
- 
+
 .veille-sugg-item {
     display: flex;
     align-items: center;
@@ -1329,34 +1333,34 @@ body.dark-mode .veille-sugg-box {
     border-bottom: 1px solid var(--rose-clair);
     transition: background 0.1s;
 }
- 
+
 .veille-sugg-item:last-child { border-bottom: none; }
- 
+
 .veille-sugg-item:hover {
     background: var(--rose-clair);
 }
- 
+
 body.dark-mode .veille-sugg-item {
     color: #f5f5dc;
     border-bottom-color: #4a3537;
 }
- 
+
 body.dark-mode .veille-sugg-item:hover {
     background: #4a3537;
 }
- 
+
 .search-tip {
     font-size: 0.72rem;
     color: #aaa;
     margin-bottom: 8px;
 }
- 
+
 .veille-quick-tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
 }
- 
+
 /* --- News --- */
 .news-header {
     display: flex;
@@ -1364,15 +1368,15 @@ body.dark-mode .veille-sugg-item:hover {
     justify-content: space-between;
     margin-bottom: 14px;
 }
- 
+
 .news-header-title {
     font-size: 0.95rem;
     font-weight: 700;
     color: var(--marron-texte);
 }
- 
+
 body.dark-mode .news-header-title { color: #f5f5dc; }
- 
+
 .news-date-badge {
     font-size: 0.72rem;
     color: #888;
@@ -1380,18 +1384,18 @@ body.dark-mode .news-header-title { color: #f5f5dc; }
     padding: 3px 10px;
     border-radius: 10px;
 }
- 
+
 .news-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 12px;
     margin-bottom: 12px;
 }
- 
+
 @media (max-width: 600px) {
     .news-grid { grid-template-columns: 1fr; }
 }
- 
+
 .news-card {
     background: var(--fond-creme);
     border: 1px solid var(--rose-clair);
@@ -1403,17 +1407,17 @@ body.dark-mode .news-header-title { color: #f5f5dc; }
     flex-direction: column;
     gap: 7px;
 }
- 
+
 body.dark-mode .news-card {
     background: #222;
     border-color: #4a3537;
 }
- 
+
 .news-card:hover {
     border-color: var(--accent);
     transform: translateY(-2px);
 }
- 
+
 .news-tag {
     display: inline-block;
     font-size: 0.68rem;
@@ -1424,37 +1428,37 @@ body.dark-mode .news-card {
     border-radius: 8px;
     width: fit-content;
 }
- 
+
 .tag-geo   { background: #e8eaf6; color: #3949ab; }
 .tag-souv  { background: var(--rose-clair); color: var(--accent); }
 .tag-rgpd  { background: #fff3e0; color: #e65100; }
 .tag-strat { background: #f3e5f5; color: #6a1b9a; }
 .tag-cyber { background: var(--rose-clair); color: #c2185b; }
- 
+
 .news-title {
     font-size: 0.83rem;
     font-weight: 700;
     color: var(--marron-texte);
     line-height: 1.45;
 }
- 
+
 body.dark-mode .news-title { color: #f0dde0; }
- 
+
 .news-meta {
     font-size: 0.72rem;
     color: #aaa;
 }
- 
+
 .news-source {
     color: #888;
     font-weight: 600;
 }
- 
+
 .news-footer {
     display: flex;
     justify-content: flex-end;
 }
- 
+
 .news-loading {
     display: flex;
     align-items: center;
@@ -1464,7 +1468,7 @@ body.dark-mode .news-title { color: #f0dde0; }
     color: #aaa;
     font-size: 0.9rem;
 }
- 
+
 .spinner {
     width: 18px;
     height: 18px;
@@ -1473,9 +1477,9 @@ body.dark-mode .news-title { color: #f0dde0; }
     border-radius: 50%;
     animation: veille-spin 0.7s linear infinite;
 }
- 
+
 @keyframes veille-spin { to { transform: rotate(360deg); } }
- 
+
 /* --- Calendrier --- */
 .cal-nav {
     display: flex;
@@ -1483,16 +1487,16 @@ body.dark-mode .news-title { color: #f0dde0; }
     justify-content: space-between;
     margin-bottom: 12px;
 }
- 
+
 .cal-month-label {
     font-size: 0.95rem;
     font-weight: 700;
     color: var(--marron-texte);
     text-transform: capitalize;
 }
- 
+
 body.dark-mode .cal-month-label { color: #f5f5dc; }
- 
+
 .btn-cal {
     width: 30px;
     height: 30px;
@@ -1507,17 +1511,17 @@ body.dark-mode .cal-month-label { color: #f5f5dc; }
     justify-content: center;
     transition: background 0.15s;
 }
- 
+
 .btn-cal:hover {
     background: var(--rose-clair);
 }
- 
+
 .cal-days-row {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     margin-bottom: 5px;
 }
- 
+
 .cal-days-row div {
     text-align: center;
     font-size: 0.68rem;
@@ -1527,15 +1531,15 @@ body.dark-mode .cal-month-label { color: #f5f5dc; }
     letter-spacing: 0.04em;
     padding: 3px 0;
 }
- 
+
 .cal-grid {
     display: grid;
     grid-template-columns: repeat(7, 1fr);
     gap: 3px;
 }
- 
+
 .cal-empty { padding: 7px; }
- 
+
 .cal-day {
     text-align: center;
     font-size: 0.8rem;
@@ -1547,24 +1551,24 @@ body.dark-mode .cal-month-label { color: #f5f5dc; }
     position: relative;
     transition: background 0.12s;
 }
- 
+
 body.dark-mode .cal-day { color: #ddd; }
- 
+
 .cal-day:hover {
     background: var(--rose-clair);
     color: var(--accent);
 }
- 
+
 .cal-day.today {
     background: var(--accent);
     color: #fff;
     font-weight: 800;
 }
- 
+
 .cal-day.today:hover {
     background: #c2185b;
 }
- 
+
 .cal-day.has-news::after {
     content: '';
     display: block;
@@ -1574,11 +1578,11 @@ body.dark-mode .cal-day { color: #ddd; }
     border-radius: 50%;
     margin: 1px auto 0;
 }
- 
+
 .cal-day.today.has-news::after {
     background: rgba(255,255,255,0.8);
 }
- 
+
 .cal-legend {
     display: flex;
     align-items: center;
@@ -1587,7 +1591,7 @@ body.dark-mode .cal-day { color: #ddd; }
     font-size: 0.72rem;
     color: #aaa;
 }
- 
+
 .legend-dot {
     width: 6px;
     height: 6px;
@@ -1595,3 +1599,97 @@ body.dark-mode .cal-day { color: #ddd; }
     border-radius: 50%;
     flex-shrink: 0;
 }
+
+/* ============================================================
+   MODE NUIT VIEUX ROSE : corrections des couleurs fixes
+   (à garder tout à la fin du fichier)
+   ============================================================ */
+
+/* Éléments "accent" : fond rose clair + texte foncé */
+body.dark-mode nav a:hover,
+body.dark-mode nav a.active,
+body.dark-mode .calendar-day-cell:hover,
+body.dark-mode .btn-nav-cal:hover,
+body.dark-mode .kw-tag:hover,
+body.dark-mode .btn-pdf,
+body.dark-mode .flip-card-back {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+body.dark-mode .filter-btn:hover,
+body.dark-mode .filter-btn.active,
+body.dark-mode .btn-go,
+body.dark-mode .cal-day.today {
+    color: var(--on-accent);
+}
+
+body.dark-mode .btn-voir { color: var(--on-accent) !important; }
+body.dark-mode .btn-voir:hover,
+body.dark-mode .btn-go:hover,
+body.dark-mode .cal-day.today:hover {
+    background: #ffffff;
+    color: var(--on-accent) !important;
+}
+body.dark-mode .cal-day.today.has-news::after { background: var(--on-accent); }
+
+/* Panneaux et cartes */
+body.dark-mode .flip-card-front {
+    background: var(--rose-clair);
+    color: var(--marron-texte);
+    border-color: var(--rose-fonce);
+}
+body.dark-mode .bts-option-block { background: var(--beige-clair); color: var(--marron-texte); }
+body.dark-mode .certif-column { background: var(--beige-clair); border-color: var(--rose-clair); }
+body.dark-mode .certif-card { background: var(--fond-creme); border-color: var(--rose-clair); }
+body.dark-mode .mini-preview { background: var(--rose-clair); }
+
+/* Veille : calendrier, recherche, actualités */
+body.dark-mode .calendar-wrapper,
+body.dark-mode .suggestions-list,
+body.dark-mode .v-card,
+body.dark-mode .veille-sugg-box {
+    background: var(--beige-clair);
+    border-color: var(--rose-fonce);
+}
+body.dark-mode #veille-search { background: var(--beige-clair); color: var(--marron-texte); }
+body.dark-mode .suggestion-item,
+body.dark-mode .veille-sugg-item {
+    color: var(--marron-texte);
+    border-bottom-color: var(--rose-clair);
+}
+body.dark-mode .veille-sugg-item:hover { background: var(--rose-clair); }
+body.dark-mode .news-card { background: var(--fond-creme); border-color: var(--rose-clair); }
+body.dark-mode .alert-email-row strong,
+body.dark-mode .news-header-title,
+body.dark-mode .cal-month-label,
+body.dark-mode .news-title,
+body.dark-mode .cal-day { color: var(--marron-texte); }
+body.dark-mode .alert-email-row,
+body.dark-mode .news-meta,
+body.dark-mode .news-source,
+body.dark-mode .news-date-badge,
+body.dark-mode .search-tip,
+body.dark-mode .cal-legend { color: var(--marron-texte); opacity: .8; }
+
+/* Profil */
+body.dark-mode .titre-mon-parcours,
+body.dark-mode .job-title,
+body.dark-mode .task-list li { color: var(--marron-texte) !important; }
+body.dark-mode .company-name,
+body.dark-mode .school-name { color: var(--accent) !important; }
+body.dark-mode .timeline { border-left-color: var(--accent); }
+body.dark-mode .timeline-date { color: var(--accent); }
+body.dark-mode .timeline-item::before { background: var(--fond-creme); border-color: var(--accent); }
+body.dark-mode .profil-card {
+    background: var(--beige-clair);
+    border-color: var(--accent);
+    box-shadow: 5px 5px 0 rgba(60, 20, 35, .5);
+}
+body.dark-mode .card-title { color: var(--marron-texte); border-bottom-color: var(--accent); }
+body.dark-mode .skills-tags-dark li { background: var(--rose-clair); color: var(--marron-texte); }
+body.dark-mode .btn-download { background: var(--accent); color: var(--on-accent); border-color: var(--on-accent); }
+body.dark-mode .btn-download:hover { background: var(--on-accent); color: var(--accent); }
+body.dark-mode .btn-goto-competences { color: var(--marron-texte); border-color: var(--accent); }
+body.dark-mode .btn-goto-competences:hover { background: var(--accent); color: var(--on-accent); }
+body.dark-mode .dark-text { color: var(--marron-texte); }
